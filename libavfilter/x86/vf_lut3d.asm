@@ -475,7 +475,7 @@ endstruc
 ; 3 - depth
 ; 4 - is float format
 %macro DEFINE_INTERP_FUNC 4
-cglobal interp_%1_%2, 7, 13, 16, mmsize*16+(8*8), ctx, prelut, src_image, dst_image, slice_start, slice_end, has_alpha, width, x, ptr, tmp, tmp2, tmp3
+cglobal_noendbr interp_%1_%2, 7, 13, 16, mmsize*16+(8*8), ctx, prelut, src_image, dst_image, slice_start, slice_end, has_alpha, width, x, ptr, tmp, tmp2, tmp3
     ; store lut max and lutsize
     mov tmpd, dword [ctxq + LUT3DContext.lutsize]
     cvtsi2ss xm0, tmpd

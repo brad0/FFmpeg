@@ -123,7 +123,7 @@ SECTION .text
 %endmacro
 
 INIT_XMM sse2
-cglobal cavs_idct8, 2, 2, 8 + ARCH_X86_64, 0 - 8 * 16, out, in
+cglobal_noendbr cavs_idct8, 2, 2, 8 + ARCH_X86_64, 0 - 8 * 16, out, in
     CAVS_IDCT8_1D  inq, [pw_4]
     psraw           m7, 3
     psraw           m6, 3

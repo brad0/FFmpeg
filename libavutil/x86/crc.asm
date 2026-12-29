@@ -144,9 +144,9 @@ SECTION .text
 ;-----------------------------------------------------------------------------------------------
 ; %1 == 1 - LE format
 %if %1 == 1
-cglobal crc_le, 4, 6, 6+4*ARCH_X86_64, 0x10
+cglobal_noendbr crc_le, 4, 6, 6+4*ARCH_X86_64, 0x10
 %else
-cglobal crc,    4, 6, 7+4*ARCH_X86_64, 0x10
+cglobal_noendbr crc,    4, 6, 7+4*ARCH_X86_64, 0x10
 %endif
 
 %if ARCH_X86_32

@@ -23,7 +23,7 @@
 SECTION .text
 
 INIT_XMM sse4
-cglobal image_copy_plane_uc_from, 6, 7, 4, dst, dst_linesize, src, src_linesize, bw, height, rowpos
+cglobal_noendbr image_copy_plane_uc_from, 6, 7, 4, dst, dst_linesize, src, src_linesize, bw, height, rowpos
     add dstq, bwq
     add srcq, bwq
     neg bwq

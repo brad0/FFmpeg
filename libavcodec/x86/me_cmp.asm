@@ -343,7 +343,7 @@ SUM_ABS_DCTELEM 6, 2
 
 ; %1 = 8/16
 %macro HF_NOISE 1
-cglobal hf_noise%1, 3,3,(%1 == 8) ? 6 : 8, pix1, lsize, h
+cglobal_noendbr hf_noise%1, 3,3,(%1 == 8) ? 6 : 8, pix1, lsize, h
 %if %1 == 8
     mova       m4, [pb_unpack1]
     mova       m5, [pb_unpack2]

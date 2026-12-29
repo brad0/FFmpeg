@@ -60,7 +60,7 @@ SECTION .text
 %define OP op_%1_%2
 ; void ff_avg/put_pixels8x8_l2_sse2(uint8_t *dst, const uint8_t *src1, const uint8_t *src2,
 ;                                   ptrdiff_t dstStride, ptrdiff_t src1Stride)
-cglobal %1_pixels%2x%2_l2, 5,6,%3
+cglobal_noendbr %1_pixels%2x%2_l2, 5,6,%3
     mov         r5d, %2
 .loop:
     MOV%2        m0, [r1]

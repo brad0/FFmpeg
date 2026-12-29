@@ -76,15 +76,19 @@ SECTION .text
 %if %3
 INIT_XMM cpuname
 .w2:
+    ENDBR
+.loop_w2:
     movd                xm0, [src0q]
     pinsrd              xm0, [src0q + AVG_SRC_STRIDE], 1
     movd                xm1, [src1q]
     pinsrd              xm1, [src1q + AVG_SRC_STRIDE], 1
     %2                   %1, 2
     AVG_SAVE_W2          %1
-    AVG_LOOP_END        .w2
+    AVG_LOOP_END        .loop_w2
 
 .w4:
+    ENDBR
+.loop_w4:
     movq                xm0, [src0q]
     pinsrq              xm0, [src0q + AVG_SRC_STRIDE], 1
     movq                xm1, [src1q]
@@ -92,10 +96,12 @@ INIT_XMM cpuname
     %2                   %1, 4
     AVG_SAVE_W4          %1
 
-    AVG_LOOP_END        .w4
+    AVG_LOOP_END        .loop_w4
 
 INIT_YMM cpuname
 .w8:
+    ENDBR
+.loop_w8:
     movu               xm0, [src0q]
     movu               xm1, [src1q]
     vinserti128         m0, m0, [src0q + AVG_SRC_STRIDE], 1
@@ -103,27 +109,35 @@ INIT_YMM cpuname
     %2                  %1, 8
     AVG_SAVE_W8         %1
 
-    AVG_LOOP_END       .w8
+    AVG_LOOP_END       .loop_w8
 
 .w16:
+    ENDBR
+.loop_w16:
     AVG_W16_FN          %1, %2, 1
 
-    AVG_LOOP_END       .w16
+    AVG_LOOP_END       .loop_w16
 
 .w32:
+    ENDBR
+.loop_w32:
     AVG_W16_FN          %1, %2, 2
 
-    AVG_LOOP_END       .w32
+    AVG_LOOP_END       .loop_w32
 
 .w64:
+    ENDBR
+.loop_w64:
     AVG_W16_FN          %1, %2, 4
 
-    AVG_LOOP_END       .w64
+    AVG_LOOP_END       .loop_w64
 
 .w128:
+    ENDBR
+.loop_w128:
     AVG_W16_FN          %1, %2, 8
 
-    AVG_LOOP_END       .w128
+    AVG_LOOP_END       .loop_w128
 
 .ret:
     RET

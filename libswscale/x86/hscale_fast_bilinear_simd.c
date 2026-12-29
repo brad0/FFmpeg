@@ -131,6 +131,17 @@ av_cold int ff_init_hscaler_mmxext(int dstW, int xInc, uint8_t *filterCode,
     xpos        = 0; // lumXInc/2 - 0x8000; // difference between pixel centers
     fragmentPos = 0;
 
+#if ARCH_X86_64
+    // The generated code is called indirectly, so start it with endbr64
+    if (filterCode) {
+        filterCode[0] = 0xf3;
+        filterCode[1] = 0x0f;
+        filterCode[2] = 0x1e;
+        filterCode[3] = 0xfa;
+    }
+    fragmentPos += 4;
+#endif
+
     for (i = 0; i < dstW / numSplits; i++) {
         int xx = xpos >> 16;
 

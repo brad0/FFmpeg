@@ -87,6 +87,14 @@
     %define FORCE_VEX_ENCODING 0
 %endif
 
+; Marks a valid target of an indirect call or jump for Indirect Branch Tracking.
+%if ARCH_X86_64
+    %define ENDBR endbr64
+%else
+    %define ENDBR
+%endif
+%define FUNCTION_ENDBR ENDBR
+
 ; aout does not support align=
 ; NOTE: This section is out of sync with x264, in order to
 ; keep supporting OS/2.
@@ -820,6 +828,12 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg, jge, jng, jnge, ja, jae, 
 %macro cglobal 1-2+ "" ; name, [PROLOGUE args]
     cglobal_internal 1, %1 %+ SUFFIX, %2
 %endmacro
+; Like cglobal, for functions which are only ever called directly.
+%macro cglobal_noendbr 1-2+ "" ; name, [PROLOGUE args]
+    %define FUNCTION_ENDBR
+    cglobal_internal 1, %1 %+ SUFFIX, %2
+    %define FUNCTION_ENDBR ENDBR
+%endmacro
 %macro cvisible 1-2+ "" ; name, [PROLOGUE args]
     cglobal_internal 0, %1 %+ SUFFIX, %2
 %endmacro
@@ -849,6 +863,7 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg, jge, jng, jnge, ja, jae, 
     %endif
     align function_align
     %2:
+    FUNCTION_ENDBR
     RESET_MM_PERMUTATION        ; needed for x86-64, also makes disassembly somewhat nicer
     %xdefine rstk rsp           ; copy of the original stack pointer, used when greater alignment than the known stack alignment is required
     %assign stack_offset 0      ; stack pointer offset relative to the return address
@@ -870,6 +885,7 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg, jge, jng, jnge, ja, jae, 
         global current_function %+ %1
     %endif
     %1:
+    ENDBR
 %endmacro
 
 %macro cextern 1
@@ -914,7 +930,8 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg, jge, jng, jnge, ja, jae, 
                 db "GNU",0     ; n_name
                 dd 0xc0000002  ; pr_type = GNU_PROPERTY_X86_FEATURE_1_AND
                 dd 0x00000004  ; pr_datasz
-                dd 0x00000002  ; pr_data = GNU_PROPERTY_X86_FEATURE_1_SHSTK
+                dd 0x00000003  ; pr_data = GNU_PROPERTY_X86_FEATURE_1_IBT |
+                               ;           GNU_PROPERTY_X86_FEATURE_1_SHSTK
                 dd 0x00000000  ; pr_padding
             %endif
         %endif

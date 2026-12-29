@@ -95,6 +95,13 @@ typedef int x86_reg;
 #    define XMM_CLOBBERS_ONLY(...)
 #endif
 
+/* Marks a valid target of an indirect jump for Indirect Branch Tracking. */
+#if ARCH_X86_64
+#    define ENDBR "endbr64 \n\t"
+#else
+#    define ENDBR
+#endif
+
 /* Use to export labels from asm. */
 #define LABEL_MANGLE(a) EXTERN_PREFIX #a
 
